@@ -24,6 +24,7 @@ pubmed-screener/
 │   ├── README.md                              # Benchmark attribution and terms of use
 │   ├── threshold_analysis.py                  # Primary statistical evaluation and cluster bootstrap
 │   ├── design2_and_supplementary_analysis.py  # Design 2 Boolean deployment evaluation
+│   ├── bm25_baseline.py                       # Pre-specified BM25 lexical baseline on Design 2 pools
 │   ├── level1_category_audit.py               # Level 1 abstract length error categorization
 │   ├── rq3_mechanical_analysis.py             # RQ3 noise-floor score decomposition
 │   ├── rq3_instruction_counterfactual/        # Level 2 pre-declared instructions; exploratory v2/v3 scripts and specs
@@ -31,6 +32,7 @@ pubmed-screener/
 ├── docs/                                      # Technical specifications (ASD-STE100 / Arc42)
 │   ├── design1_cross_topic_matrix.md          # Design 1 cross-topic matrix specification
 │   ├── design2_boolean_search_deployment.md   # Design 2 Boolean deployment specification
+│   ├── bm25_baseline_protocol.md              # Pre-specified BM25 baseline protocol (frozen before the run)
 │   ├── appendix_b_per_review_recall.md        # Appendix B: per-review recall table
 │   ├── appendix_c_level1_rule.md              # Appendix C: Level 1 abstract length decision rule
 │   └── appendix_d_reporting_checklist.md      # Appendix D: reporting standards checklist
@@ -179,6 +181,7 @@ The table below maps manuscript findings to replication scripts and outputs:
 | **Table 4–5 / RQ3** | Level 1 abstract length error audit | `python benchmark/level1_category_audit.py` | `publication/tables/rq3_level1_summary.json` |
 | **RQ3 Mechanics** | Noise-floor score decomposition | `python benchmark/rq3_mechanical_analysis.py` | `publication/tables/rq3_miss_table.csv` |
 | **Appendix B** | Per-review recall (62 unseen reviews) | `python benchmark/design2_and_supplementary_analysis.py` | `publication/tables/per_review_recall.csv` |
+| **BM25 baseline** | Lexical baseline on the Design 2 pools (protocol: `docs/bm25_baseline_protocol.md`) | `python benchmark/bm25_baseline.py` | `publication/tables/bm25_baseline_summary.json`, `publication/tables/bm25_baseline_per_review.csv` |
 | **Exploratory v2 / v3** | Widened-instruction counterfactuals (v3: 3 reviews) | `python benchmark/rq3_instruction_counterfactual/expanded_specificity_analysis.py` then `python benchmark/rq3_instruction_counterfactual/v3_specificity_analysis.py` | `outputs/expanded_specificity/`, `outputs/expanded_specificity_v3/` |
 | **RQ3 Level 2** | Pre-declared instruction counterfactual (5 reviews) | `python screen_with_model.py --model bigwisu/PubMed-Screener-420M --objectives benchmark/rq3_instruction_counterfactual/alt_objectives.json --base-objectives benchmark/sr_review_objectives.json --output-dir outputs/rq3_counterfactual` | `outputs/rq3_counterfactual/` |
 

@@ -1,4 +1,4 @@
-# Appendix A — Per-Review Recall at the Frozen Threshold
+# Appendix B — Per-Review Recall at the Frozen Threshold
 
 This table lists recall at θ* = 0.028 for each of the 62 primary reviews, sorted by ascending recall.
 Rows marked with * fall below 95%. Titles are truncated to 60 characters.

@@ -1,0 +1,80 @@
+{
+  "theta": 0.028,
+  "n_reviews": 62,
+  "n_pairs": 14796,
+  "pooled_workload": 0.756353068396864,
+  "macro_workload": 0.776161710060022,
+  "median_workload": 0.8249807987711213,
+  "workload_min": 0.16666666666666666,
+  "workload_max": 1.0,
+  "exclusion_min": 0.0,
+  "exclusion_max": 0.8333333333333334,
+  "median_exclusion": 0.17501920122887865,
+  "reviews_exclusion_below_10pct": 14,
+  "reviews_exclusion_below_10pct_all_meet_95": true,
+  "pooled_exclusion_reviews_below_95": 0.37716734852912526,
+  "pooled_exclusion_reviews_meeting_95": 0.17272068715719754,
+  "median_exclusion_reviews_below_95": 0.33541341653666146,
+  "median_exclusion_reviews_meeting_95": 0.1297709923664122,
+  "spearman_recall_vs_exclusion": -0.5708820923830498,
+  "misses": 118,
+  "pooled_miss_share_of_excluded": 0.03273231622746186,
+  "excluded_records": 3605,
+  "reviews_exclusion_at_least_25pct": 19,
+  "reviews_exclusion_at_least_25pct_meeting_95": 6,
+  "reviews_with_any_exclusion": 61,
+  "miss_share_of_excluded_median_reviews": 0.007462686567164179,
+  "miss_share_of_excluded_max_review": 0.19230769230769232,
+  "miss_share_of_excluded_reviews_below_95": 0.05165289256198347,
+  "miss_share_of_excluded_reviews_meeting_95": 0.01078490113840623,
+  "inclusions_in_reviews_below_95": 781,
+  "band_lo": 0.0203,
+  "band_hi": 0.0279,
+  "pool_records_in_band": 3596,
+  "pool_records_in_band_share": 0.24303865909705324,
+  "pool_inclusions_in_band": 118,
+  "pool_records_below_theta": 3605,
+  "spearman_recall_vs_exclusion_p": 1.266607480636928e-06,
+  "excluded_per_review_mean": 58.145161290322584,
+  "excluded_per_review_median": 31.0,
+  "excluded_per_review_max": 551,
+  "tn_to_fn_post_boolean": 29.550847457627118,
+  "excluded_in_reviews_below_95": 1936,
+  "excluded_in_reviews_meeting_95": 1669,
+  "audit_n_for_95pct_detection_at_pooled_rate": 91,
+  "audit_n_for_95pct_detection_at_median_review_rate": 400,
+  "inclusion_miss_share_of_all_inclusions": 0.04853969559851913,
+  "excluded_in_band": 3596,
+  "post_boolean_threshold_sweep": [
+    {
+      "theta": 0.024,
+      "pooled_recall": 0.9917729329494035,
+      "pooled_workload": 0.9226818058934847,
+      "pooled_exclusion": 0.0773181941065153
+    },
+    {
+      "theta": 0.025,
+      "pooled_recall": 0.9823118058412176,
+      "pooled_workload": 0.8812516896458502,
+      "pooled_exclusion": 0.11874831035414979
+    },
+    {
+      "theta": 0.026,
+      "pooled_recall": 0.9724393253805018,
+      "pooled_workload": 0.8364422816977561,
+      "pooled_exclusion": 0.16355771830224386
+    },
+    {
+      "theta": 0.027,
+      "pooled_recall": 0.9646236116824353,
+      "pooled_workload": 0.7949445796161124,
+      "pooled_exclusion": 0.20505542038388758
+    },
+    {
+      "theta": 0.028,
+      "pooled_recall": 0.9514603044014809,
+      "pooled_workload": 0.756353068396864,
+      "pooled_exclusion": 0.243646931603136
+    }
+  ]
+}

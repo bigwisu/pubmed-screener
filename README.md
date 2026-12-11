@@ -1,6 +1,6 @@
 # PubMed-Screener-420M (`bigwisu/PubMed-Screener-420M`)
 
-> **AI Use:** Generative AI tools were used only to assist with preliminary prose drafting, syntactic editing, table formatting and bibliographic organisation of the accompanying manuscript. The concepts, experiments, code, analyses and conclusions are the authors' own.
+> **AI Use:** The authors used IBM Bob for AI-assisted coding, script development and benchmark execution workflows, and generative AI tools to assist with preliminary prose drafting, syntactic editing and table formatting of the accompanying manuscript. The authors reviewed, validated and edited all code and text, and take full responsibility for the content. The study concepts, experimental design, interpretations and conclusions are the authors' own.
 
 This repository contains **PubMed-Screener-420M**.
 PubMed-Screener-420M is an open-weights Small Language Model for Stage-1 systematic review screening.
@@ -25,6 +25,8 @@ pubmed-screener/
 │   ├── threshold_analysis.py                  # Primary statistical evaluation and cluster bootstrap
 │   ├── design2_and_supplementary_analysis.py  # Design 2 Boolean deployment evaluation
 │   ├── bm25_baseline.py                       # Pre-specified BM25 lexical baseline on Design 2 pools
+│   ├── base_laya_baseline.py                  # Un-fine-tuned Laya comparator on Design 2 pools
+│   ├── per_review_workload.py                 # Per-review post-Boolean workload (Table B.9)
 │   ├── level1_category_audit.py               # Level 1 abstract length error categorization
 │   ├── rq3_mechanical_analysis.py             # RQ3 noise-floor score decomposition
 │   ├── rq3_instruction_counterfactual/        # Level 2 pre-declared instructions; exploratory v2/v3 scripts and specs
@@ -39,6 +41,7 @@ pubmed-screener/
 ├── outputs/                                   # Canonical benchmark scores
 │   ├── soces_pico_laya_e2e_results.parquet   # Benchmark result table (1,024,980 rows)
 │   ├── per_review_recall.csv                  # Appendix B per-review recall (62 reviews)
+│   ├── base_laya/                             # Un-fine-tuned Laya scores on the 14,796 post-Boolean pairs
 │   ├── rq3_counterfactual/                    # Level 2 original-vs-counterfactual scores
 │   ├── expanded_specificity/                  # Exploratory v2 per-record scores and summary
 │   └── expanded_specificity_v3/               # Exploratory v3 per-record scores and summary
@@ -76,7 +79,7 @@ Use `PubMedScreener` directly in Python scripts:
 ```python
 from pubmed_screener import PubMedScreener
 
-# Load calibrated screener (operational threshold theta* = 0.028)
+# Load the screener (single global threshold theta* = 0.028)
 screener = PubMedScreener()
 
 pico_objective = (
@@ -182,6 +185,8 @@ The table below maps manuscript findings to replication scripts and outputs:
 | **RQ3 Mechanics** | Noise-floor score decomposition | `python benchmark/rq3_mechanical_analysis.py` | `publication/tables/rq3_miss_table.csv` |
 | **Appendix B** | Per-review recall (62 unseen reviews) | `python benchmark/design2_and_supplementary_analysis.py` | `publication/tables/per_review_recall.csv` |
 | **BM25 baseline** | Lexical baseline on the Design 2 pools (protocol: `docs/bm25_baseline_protocol.md`) | `python benchmark/bm25_baseline.py` | `publication/tables/bm25_baseline_summary.json`, `publication/tables/bm25_baseline_per_review.csv` |
+| **Base Laya comparator** | Un-fine-tuned `convaiinnovations/laya` scored on the same post-Boolean pools, no threshold applied (scores were produced with `screen_with_model.py --prefiltered` on the published checkpoint) | `python benchmark/base_laya_baseline.py` | `publication/tables/base_laya_summary.json`, `publication/tables/base_laya_per_review.csv` |
+| **Appendix B Table B.9 / Supplementary Table S1** | Per-review post-Boolean workload next to recall | `python benchmark/per_review_workload.py` | `publication/tables/per_review_workload.csv`, `publication/tables/per_review_workload_summary.json` |
 | **Exploratory v2 / v3** | Widened-instruction counterfactuals (v3: 3 reviews) | `python benchmark/rq3_instruction_counterfactual/expanded_specificity_analysis.py` then `python benchmark/rq3_instruction_counterfactual/v3_specificity_analysis.py` | `outputs/expanded_specificity/`, `outputs/expanded_specificity_v3/` |
 | **RQ3 Level 2** | Pre-declared instruction counterfactual (5 reviews) | `python screen_with_model.py --model bigwisu/PubMed-Screener-420M --objectives benchmark/rq3_instruction_counterfactual/alt_objectives.json --base-objectives benchmark/sr_review_objectives.json --output-dir outputs/rq3_counterfactual` | `outputs/rq3_counterfactual/` |
 
@@ -266,7 +271,7 @@ If you use this software or model, please cite the manuscript (submitted to *Arr
 
 ```bibtex
 @unpublished{suntoyo2026pubmedscreener,
-  title  = {Locally Sovereign Citation Screening: A Calibrated Small Language Model for Systematic Review Triage},
+  title  = {Locally Sovereign Citation Screening: A Small Language Model for Systematic Review Triage},
   author = {Suntoyo, Wisudanto and Sunitiyoso, Yos and Siallagan, Manahan and Hermawan, Pri and Pusponegoro, Hardiono D.},
   year   = {2026},
   note   = {Manuscript submitted to Array. Code: https://github.com/bigwisu/pubmed-screener. Model weights: https://huggingface.co/bigwisu/PubMed-Screener-420M}

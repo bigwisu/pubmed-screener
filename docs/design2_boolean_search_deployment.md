@@ -71,11 +71,11 @@ The baseline is manual screening of all 14,796 Boolean search results.
 The model does NOT compete against Boolean retrieval.
 The model operates directly on the output of Boolean retrieval.
 
-### 3.2 Workload and Safety Analysis
+### 3.2 Workload and Recall Analysis
 - **Screening Workload:** The model reduces human screening volume from 14,796 citations to 11,309 citations.
 - **Noise Elimination:** The model eliminates 3,487 irrelevant citations (28.20% specificity).
-- **Safety Standard:** The model retains 2,313 of 2,431 reference inclusions (95.15% pooled recall).
-- **Threshold Integrity:** The model applies a single frozen threshold $\theta^* = 0.028$ to all reviews.
+- **Recall:** The model retains 2,313 of 2,431 reference inclusions (95.15% pooled recall).
+- **Single threshold:** The model applies one global threshold $\theta^* = 0.028$ to all reviews, without per-review tuning. The threshold was chosen on a 66-review benchmark that includes the 62 evaluation reviews (manuscript Section 3.3).
 
 ---
 
